@@ -16,39 +16,39 @@ const minutesPerTask = 25    // минут на одно задание
 const bonusMinutes = "10"    // бонусные минуты (приходят из настроек)
 
 // 1. Приветствие
-console.log(`Привет, ${userNam}! Подводим итоги сессии.`)
+console.log(`Привет, ${userName}! Подводим итоги сессии.`) // fix: было неправильное имя переменной
 
 // 2. Первая буква имени
-console.log(`Первая буква имени: ${userName[1]}`)
+console.log(`Первая буква имени: ${userName[0]}`) // fix: индексация начинается с 0 а не 1, нам нужен первый элемент, поэтому используем 0
 
 // 3. Список выполненных заданий
-for (let i = 1; i < doneTasks; i++ {
+for (let i = 1; i <= doneTasks; i++) { // fix: Закрыл открывающую скобку. '<=' вместо строгово '<' чтобы досчитывало до количества выполненных заданий включительно. 
   console.log(`Задание ${i} — выполнено`)
 }
 
 // 4. Сколько заданий осталось до цели
-const remaining = doneTasks - taskGoal
+const remaining = taskGoal - doneTasks // fix: поменял местами переменные потому что формула для 'оставшегося' это `всего - выполнено = оставшееся`
 console.log(`До цели осталось: ${remaining}`)
 
 // 5. Потрачено времени (с учётом бонуса)
 const totalMinutes = doneTasks * minutesPerTask
-console.log(`Потрачено минут с бонусом: ${totalMinutes + bonusMinutes}`)
+console.log(`Потрачено минут с бонусом: ${Number(totalMinutes) + Number(bonusMinutes)}`) // fix: bonusMinutes теперь число а не строка, теперь арифметическая операция будет корректно суммировать числа
 
 // 6. Прогресс в процентах
-const percent = doneTasks / taskGoal
+const percent = Math.round((doneTasks / taskGoal) * 100) // fix: умножаем на 100 и округляем до целого числа чтобы получить целые проценты
 console.log(`Прогресс: ${percent}%`)
 
 // 7. Чётность числа заданий
-if (doneTasks % 2 === 1) {
+if (doneTasks % 2 === 0) {  // fix: проверка на четные числа: если число полностью делится на 2 с остатком 0 - оно четное, изначально тут было 'с остатком 1'
   console.log("Чётное число заданий")
 } else {
   console.log("Нечётное число заданий")
 }
 
 // 8. Мотивация по прогрессу
-if (doneTasks >= taskGoal) {
+if (doneTasks >= taskGoal) { 
   console.log("Цель достигнута!")
-} else if (doneTasks >= taskGoal / 2) {
+} else if (doneTasks > taskGoal / 2) { // fix: строгое сравнение >, с нестрогим сравнением >= вариант где doneTasks == taskGoal будет ровно половина а не "Больше половины"
   console.log("Больше половины — отличный темп!")
 } else {
   console.log("Хорошее начало, продолжай!")
